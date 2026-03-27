@@ -1,1215 +1,901 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SRM Group of Institutions – Excellence in Education</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --navy: #0a1628;
-  --navy-deep: #060e1a;
-  --gold: #c8922a;
-  --gold-light: #e8b84b;
-  --gold-pale: #f5e6c8;
-  --cream: #faf8f3;
-  --white: #ffffff;
-  --gray-100: #f4f4f2;
-  --gray-200: #e8e6e0;
-  --gray-400: #9a9488;
-  --gray-600: #5c5649;
-  --text: #1a1610;
-  --accent: #c0392b;
-  --green: #1a6b3a;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
-
-/* UTILITY BAR */
-.util-bar{background:var(--navy-deep);color:#aab4c8;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(200,146,42,0.3)}
-.util-bar .inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
-.util-links{display:flex;gap:0;list-style:none}
-.util-links li a{color:#aab4c8;text-decoration:none;padding:2px 14px;border-right:1px solid rgba(255,255,255,0.1);transition:color 0.2s;font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase}
-.util-links li:last-child a{border-right:none}
-.util-links li a:hover{color:var(--gold-light)}
-.util-right{display:flex;gap:16px;align-items:center}
-.util-right a{color:#aab4c8;text-decoration:none;font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
-.util-right a:hover{color:var(--gold-light)}
-.search-btn{background:none;border:none;color:#aab4c8;cursor:pointer;font-size:14px;padding:2px 6px;transition:color 0.2s}
-.search-btn:hover{color:var(--gold-light)}
-
-/* HEADER */
-header{background:var(--navy);position:sticky;top:0;z-index:1000;box-shadow:0 2px 30px rgba(0,0,0,0.4)}
-.header-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
-.logo-emblem{width:52px;height:52px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--navy);box-shadow:0 0 20px rgba(200,146,42,0.4)}
-.logo-text{line-height:1.1}
-.logo-text .name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);letter-spacing:0.02em}
-.logo-text .tagline{font-size:10px;color:var(--gold-light);letter-spacing:0.15em;text-transform:uppercase}
-nav{display:flex;align-items:center;gap:4px}
-nav a{color:#c8d4e8;text-decoration:none;padding:8px 12px;font-size:13px;font-weight:500;letter-spacing:0.03em;transition:color 0.2s;position:relative;white-space:nowrap}
-nav a:hover{color:var(--gold-light)}
-nav a.active{color:var(--gold-light)}
-.nav-cta{background:var(--gold);color:var(--navy)!important;padding:8px 20px!important;border-radius:4px;font-weight:600!important;transition:background 0.2s!important}
-.nav-cta:hover{background:var(--gold-light)!important}
-.mega-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);border-top:2px solid var(--gold);padding:32px;z-index:999}
-.has-mega:hover .mega-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.mega-col h4{color:var(--gold-light);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(200,146,42,0.3)}
-.mega-col a{display:block;color:#aab4c8;text-decoration:none;font-size:13px;padding:4px 0;transition:color 0.2s}
-.mega-col a:hover{color:var(--gold-light);padding-left:6px}
-
-/* HERO */
-.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
-.hero-slides{width:100%;height:100%}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.slide.active{opacity:1}
-.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center}
-.slide:nth-child(1) .slide-bg{background-image:linear-gradient(to right,rgba(6,14,26,0.85) 40%,rgba(6,14,26,0.4)),url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=80')}
-.slide:nth-child(2) .slide-bg{background-image:linear-gradient(to right,rgba(6,14,26,0.85) 40%,rgba(6,14,26,0.4)),url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600&q=80')}
-.slide:nth-child(3) .slide-bg{background-image:linear-gradient(to right,rgba(6,14,26,0.85) 40%,rgba(6,14,26,0.4)),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80')}
-.slide:nth-child(4) .slide-bg{background-image:linear-gradient(to right,rgba(6,14,26,0.85) 40%,rgba(6,14,26,0.4)),url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80')}
-.slide-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:0 24px;height:100%;display:flex;flex-direction:column;justify-content:center}
-.slide-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.slide-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold-light)}
-.slide-content h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,6vw,80px);font-weight:700;color:var(--white);line-height:1.05;max-width:700px;margin-bottom:20px}
-.slide-content h1 em{font-style:normal;color:var(--gold-light)}
-.slide-content p{font-size:16px;color:#c0cce0;max-width:540px;line-height:1.7;margin-bottom:36px}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
-.btn-primary{background:var(--gold);color:var(--navy);padding:14px 32px;border-radius:4px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.04em;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
-.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,146,42,0.4)}
-.btn-outline{border:1.5px solid rgba(255,255,255,0.5);color:var(--white);padding:14px 32px;border-radius:4px;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:0.04em;transition:all 0.2s}
-.btn-outline:hover{border-color:var(--gold-light);color:var(--gold-light);transform:translateY(-2px)}
-.btn-ghost{background:rgba(255,255,255,0.1);color:var(--white);padding:14px 32px;border-radius:4px;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:0.04em;transition:all 0.2s;backdrop-filter:blur(6px)}
-.btn-ghost:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px)}
-.slide-indicators{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
-.indicator{width:32px;height:3px;background:rgba(255,255,255,0.3);border-radius:2px;cursor:pointer;transition:all 0.3s}
-.indicator.active{background:var(--gold-light);width:56px}
-.hero-notice{position:absolute;right:0;bottom:80px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);padding:16px 28px;z-index:10;font-size:13px;font-weight:600;max-width:320px;border-radius:4px 0 0 4px;box-shadow:-4px 4px 20px rgba(0,0,0,0.3)}
-.hero-notice span{font-size:11px;font-weight:400;display:block;margin-top:2px;opacity:0.8}
-
-/* QUICK ACCESS */
-.quick-access{background:var(--navy);padding:0}
-.qa-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
-.qa-card{padding:28px 20px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:all 0.3s;text-decoration:none;display:block}
-.qa-card:last-child{border-right:none}
-.qa-card:hover{background:rgba(200,146,42,0.12)}
-.qa-icon{width:48px;height:48px;background:rgba(200,146,42,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:20px;transition:all 0.3s}
-.qa-card:hover .qa-icon{background:var(--gold);transform:scale(1.1)}
-.qa-card .label{font-size:12px;color:#aab4c8;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;transition:color 0.3s}
-.qa-card:hover .label{color:var(--gold-light)}
-
-/* SECTION STYLES */
-section{padding:96px 0}
-.section-inner{max-width:1400px;margin:0 auto;padding:0 24px}
-.section-tag{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.section-tag::before{content:'';width:28px;height:1.5px;background:var(--gold)}
-.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:16px}
-.section-title em{font-style:normal;color:var(--gold)}
-.section-sub{font-size:16px;color:var(--gray-600);line-height:1.7;max-width:560px}
-
-/* ABOUT */
-.about-section{background:var(--cream)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.about-img-wrap{position:relative}
-.about-img{width:100%;height:500px;object-fit:cover;border-radius:4px;display:block}
-.about-img-placeholder{width:100%;height:500px;background:linear-gradient(135deg,var(--navy) 0%,#1a3a6b 100%);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);letter-spacing:0.1em;position:relative;overflow:hidden}
-.about-img-placeholder::after{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80') center/cover;opacity:0.3}
-.about-badge{position:absolute;bottom:-24px;right:-24px;background:var(--gold);color:var(--navy);padding:24px;border-radius:4px;text-align:center;box-shadow:0 8px 32px rgba(200,146,42,0.4);min-width:140px}
-.about-badge .num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;line-height:1}
-.about-badge .label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-top:4px}
-.about-content{padding-left:24px}
-.vm-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 32px}
-.vm-card{background:var(--white);border:1px solid var(--gray-200);padding:20px;border-radius:4px;border-left:3px solid var(--gold)}
-.vm-card h4{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--navy);margin-bottom:8px}
-.vm-card p{font-size:13px;color:var(--gray-600);line-height:1.6}
-.btn-navy{background:var(--navy);color:var(--white);padding:13px 28px;border-radius:4px;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:0.04em;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
-.btn-navy:hover{background:#0f2040;transform:translateY(-2px)}
-
-/* PROGRAMS */
-.programs-section{background:var(--navy)}
-.programs-section .section-title{color:var(--white)}
-.programs-section .section-sub{color:#8a98b0}
-.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px}
-.prog-card{background:rgba(255,255,255,0.04);padding:36px 28px;position:relative;overflow:hidden;cursor:pointer;transition:all 0.3s;text-decoration:none;display:block;border:1px solid rgba(255,255,255,0.06)}
-.prog-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,146,42,0.0),rgba(200,146,42,0.12));opacity:0;transition:opacity 0.3s}
-.prog-card:hover::before{opacity:1}
-.prog-card:hover{border-color:rgba(200,146,42,0.4);transform:translateY(-4px)}
-.prog-icon{font-size:36px;margin-bottom:16px;display:block}
-.prog-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--white);margin-bottom:8px}
-.prog-card p{font-size:13px;color:#8a98b0;line-height:1.6;margin-bottom:20px}
-.prog-link{font-size:12px;color:var(--gold-light);letter-spacing:0.08em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:6px}
-.prog-count{position:absolute;top:20px;right:20px;font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:rgba(200,146,42,0.08);line-height:1}
-
-/* STATS */
-.stats-section{background:linear-gradient(135deg,var(--navy-deep) 0%,#0d2248 100%);padding:80px 0;position:relative;overflow:hidden}
-.stats-section::before{content:'';position:absolute;top:-50%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(200,146,42,0.08),transparent);pointer-events:none}
-.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.stat-item{text-align:center;padding:40px 20px;border-right:1px solid rgba(255,255,255,0.06)}
-.stat-item:last-child{border-right:none}
-.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,62px);font-weight:700;color:var(--gold-light);line-height:1;display:block}
-.stat-label{font-size:12px;color:#8a98b0;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px;display:block}
-.stat-icon{font-size:24px;margin-bottom:12px;display:block}
-
-/* RESEARCH */
-.research-section{background:var(--cream)}
-.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:48px}
-.research-cards{display:grid;gap:16px}
-.research-card{background:var(--white);border:1px solid var(--gray-200);padding:24px;border-radius:4px;display:flex;gap:20px;transition:all 0.2s;cursor:pointer}
-.research-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.08);transform:translateY(-2px);border-color:var(--gold)}
-.rc-icon{width:52px;height:52px;background:var(--navy);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
-.rc-content h4{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--navy);margin-bottom:6px}
-.rc-content p{font-size:13px;color:var(--gray-600);line-height:1.6}
-.research-highlight{background:var(--navy);color:var(--white);padding:40px;border-radius:4px;position:relative;overflow:hidden}
-.research-highlight::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(200,146,42,0.2),transparent);pointer-events:none}
-.research-highlight h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;margin-bottom:20px;color:var(--gold-light)}
-.rh-stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
-.rh-stat:last-of-type{border-bottom:none}
-.rh-stat .n{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gold-light)}
-.rh-stat .l{font-size:13px;color:#aab4c8}
-
-/* CAMPUS LIFE */
-.campus-section{background:var(--gray-100);overflow:hidden}
-.campus-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:24px}
-.campus-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:4px}
-.campus-item{position:relative;overflow:hidden;cursor:pointer;border-radius:2px}
-.campus-item:first-child{grid-column:span 2;grid-row:span 2}
-.campus-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease}
-.campus-placeholder{width:100%;height:240px;display:flex;align-items:center;justify-content:center;font-size:32px;transition:transform 0.5s ease;background:var(--navy)}
-.campus-item:first-child .campus-placeholder{height:488px}
-.campus-item:hover .campus-placeholder,.campus-item:hover .campus-img{transform:scale(1.05)}
-.campus-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,26,0.8),transparent);display:flex;align-items:flex-end;padding:20px;opacity:0;transition:opacity 0.3s}
-.campus-item:hover .campus-overlay{opacity:1}
-.campus-overlay span{color:var(--white);font-size:14px;font-weight:600;letter-spacing:0.05em}
-.campus-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(6,14,26,0.7),transparent);padding:32px 16px 16px;color:var(--white);font-size:13px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase}
-
-/* NEWS & EVENTS */
-.news-section{background:var(--white)}
-.news-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;margin-top:48px}
-.news-list{display:grid;gap:24px}
-.news-card{display:grid;grid-template-columns:100px 1fr;gap:20px;padding-bottom:24px;border-bottom:1px solid var(--gray-200);cursor:pointer;transition:all 0.2s}
-.news-card:last-child{border-bottom:none}
-.news-card:hover .news-title{color:var(--gold)}
-.news-date-box{background:var(--navy);color:var(--white);padding:12px 8px;text-align:center;border-radius:4px;height:fit-content}
-.news-date-box .day{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;line-height:1;display:block}
-.news-date-box .month{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-light)}
-.news-tag{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
-.news-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--navy);line-height:1.4;transition:color 0.2s}
-.news-meta{font-size:12px;color:var(--gray-400);margin-top:6px}
-.events-list{display:grid;gap:16px}
-.event-card{background:var(--gray-100);border-left:3px solid var(--gold);padding:16px 20px;cursor:pointer;transition:all 0.2s;border-radius:0 4px 4px 0}
-.event-card:hover{background:var(--gold-pale);transform:translateX(4px)}
-.event-card .type{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
-.event-card h4{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px}
-.event-card .when{font-size:12px;color:var(--gray-400);display:flex;align-items:center;gap:6px}
-
-/* PLACEMENTS */
-.placement-section{background:var(--navy)}
-.placement-section .section-title{color:var(--white)}
-.placement-section .section-sub{color:#8a98b0}
-.placement-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px;margin-top:48px;align-items:start}
-.placement-stats-col{display:grid;gap:20px}
-.p-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:24px;border-radius:4px;border-left:3px solid var(--gold)}
-.p-stat .num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--gold-light)}
-.p-stat .lbl{font-size:12px;color:#8a98b0;letter-spacing:0.08em;text-transform:uppercase;margin-top:4px}
-.recruiters{display:flex;flex-direction:column;gap:24px}
-.recruiter-title{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--white)}
-.recruiter-logos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.r-logo{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);padding:14px;border-radius:4px;text-align:center;font-size:12px;font-weight:600;color:#aab4c8;letter-spacing:0.05em;transition:all 0.2s;cursor:pointer}
-.r-logo:hover{background:rgba(200,146,42,0.15);border-color:var(--gold);color:var(--gold-light)}
-
-/* TESTIMONIALS */
-.testimonials-section{background:var(--cream)}
-.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
-.testi-card{background:var(--white);border:1px solid var(--gray-200);padding:32px;border-radius:4px;position:relative;transition:all 0.2s}
-.testi-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.08);transform:translateY(-4px)}
-.testi-quote{font-size:48px;font-family:'Cormorant Garamond',serif;color:var(--gold);line-height:0.5;margin-bottom:16px}
-.testi-text{font-size:14px;color:var(--gray-600);line-height:1.8;margin-bottom:24px;font-style:italic}
-.testi-author{display:flex;align-items:center;gap:14px}
-.testi-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#1a3a6b);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--gold-light);flex-shrink:0}
-.testi-info .name{font-weight:600;color:var(--navy);font-size:14px}
-.testi-info .role{font-size:12px;color:var(--gray-400)}
-.testi-badge{position:absolute;top:24px;right:24px;background:var(--gold);color:var(--navy);font-size:10px;padding:3px 8px;border-radius:2px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600}
-
-/* PARTNERS */
-.partners-section{background:var(--white);padding:60px 0}
-.partners-top{text-align:center;margin-bottom:40px}
-.partners-top .section-tag{justify-content:center}
-.partners-top .section-title{font-size:32px;text-align:center}
-.partners-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.p-logo{border:1px solid var(--gray-200);padding:20px 16px;border-radius:4px;text-align:center;font-size:13px;font-weight:600;color:var(--gray-600);letter-spacing:0.05em;transition:all 0.2s;cursor:pointer}
-.p-logo:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
-
-/* CTA */
-.cta-section{background:linear-gradient(135deg,var(--navy-deep) 0%,#0d2248 60%,#1a3a6b 100%);padding:100px 0;text-align:center;position:relative;overflow:hidden}
-.cta-section::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=80') center/cover;opacity:0.07}
-.cta-section::after{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(200,146,42,0.15),transparent);pointer-events:none}
-.cta-inner{position:relative;z-index:2}
-.cta-inner .section-tag{justify-content:center;margin-bottom:16px}
-.cta-inner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,60px);font-weight:700;color:var(--white);margin-bottom:16px;line-height:1.1}
-.cta-inner h2 em{font-style:normal;color:var(--gold-light)}
-.cta-inner p{font-size:17px;color:#aab4c8;margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
-.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-
-/* FOOTER */
-footer{background:var(--navy-deep);color:#8a98b0}
-.footer-top{max-width:1400px;margin:0 auto;padding:64px 24px 48px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:40px}
-.footer-brand .logo{margin-bottom:16px}
-.footer-brand p{font-size:13px;line-height:1.7;color:#6a7888;max-width:220px}
-.footer-social{display:flex;gap:10px;margin-top:20px}
-.social-btn{width:34px;height:34px;background:rgba(255,255,255,0.06);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;color:#8a98b0;transition:all 0.2s}
-.social-btn:hover{background:var(--gold);color:var(--navy)}
-.footer-col h4{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(200,146,42,0.2)}
-.footer-col ul{list-style:none;display:grid;gap:10px}
-.footer-col ul li a{color:#6a7888;text-decoration:none;font-size:13px;transition:color 0.2s;display:flex;align-items:center;gap:6px}
-.footer-col ul li a:hover{color:var(--gold-light);padding-left:4px}
-.footer-contact p{font-size:13px;color:#6a7888;line-height:1.7;margin-bottom:8px}
-.footer-contact p strong{color:#aab4c8}
-.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);max-width:1400px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.footer-bottom p{font-size:12px;color:#4a5668}
-.footer-bottom-links{display:flex;gap:20px}
-.footer-bottom-links a{font-size:12px;color:#4a5668;text-decoration:none;transition:color 0.2s}
-.footer-bottom-links a:hover{color:var(--gold-light)}
-
-/* ACCREDITATION STRIP */
-.accred-strip{background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.06);max-width:1400px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.accred-item{font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#4a5668;padding:6px 14px;border:1px solid rgba(255,255,255,0.06);border-radius:2px}
-
-/* ADMISSION POPUP */
-.popup-overlay{position:fixed;inset:0;background:rgba(6,14,26,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.3s;backdrop-filter:blur(4px)}
-.popup-overlay.show{opacity:1;visibility:visible}
-.popup-box{background:var(--white);width:90%;max-width:540px;border-radius:4px;overflow:hidden;transform:scale(0.95);transition:transform 0.3s;position:relative}
-.popup-overlay.show .popup-box{transform:scale(1)}
-.popup-header{background:var(--navy);padding:32px;color:var(--white);position:relative}
-.popup-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
-.popup-header h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin-bottom:6px}
-.popup-header p{font-size:13px;color:#aab4c8}
-.popup-close{position:absolute;top:16px;right:16px;background:none;border:none;color:#aab4c8;font-size:20px;cursor:pointer;padding:4px 8px;transition:color 0.2s}
-.popup-close:hover{color:var(--gold-light)}
-.popup-body{padding:32px}
-.popup-body p{font-size:14px;color:var(--gray-600);margin-bottom:20px;line-height:1.7}
-.popup-form{display:grid;gap:14px}
-.popup-form input,.popup-form select{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);transition:border-color 0.2s;outline:none}
-.popup-form input:focus,.popup-form select:focus{border-color:var(--gold)}
-.popup-form button{background:var(--gold);color:var(--navy);padding:13px;border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.04em;transition:all 0.2s}
-.popup-form button:hover{background:var(--gold-light)}
-.popup-skip{font-size:12px;color:var(--gray-400);text-align:center;margin-top:12px;cursor:pointer;transition:color 0.2s}
-.popup-skip:hover{color:var(--gold)}
-
-/* SEARCH OVERLAY */
-.search-overlay{position:fixed;inset:0;background:rgba(6,14,26,0.95);z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.3s}
-.search-overlay.show{opacity:1;visibility:visible}
-.search-box-wrap{width:90%;max-width:640px}
-.search-box-wrap input{width:100%;background:none;border:none;border-bottom:2px solid var(--gold);padding:16px 0;font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--white);outline:none;letter-spacing:0.02em}
-.search-box-wrap input::placeholder{color:rgba(255,255,255,0.3)}
-.search-close{position:absolute;top:32px;right:32px;background:none;border:none;color:#aab4c8;font-size:28px;cursor:pointer;transition:color 0.2s}
-.search-close:hover{color:var(--gold-light)}
-
-/* SCROLL TOP */
-.scroll-top{position:fixed;bottom:32px;right:32px;width:44px;height:44px;background:var(--gold);color:var(--navy);border:none;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(200,146,42,0.4);transition:all 0.2s;z-index:500;opacity:0;transform:translateY(20px)}
-.scroll-top.show{opacity:1;transform:translateY(0)}
-.scroll-top:hover{background:var(--gold-light);transform:translateY(-2px)}
-
-/* ANIMATIONS */
-@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.slide.active .slide-eyebrow{animation:fadeInUp 0.8s ease both}
-.slide.active h1{animation:fadeInUp 0.8s 0.15s ease both}
-.slide.active p{animation:fadeInUp 0.8s 0.3s ease both}
-.slide.active .hero-btns{animation:fadeInUp 0.8s 0.45s ease both}
-
-@media(max-width:1024px){
-  nav{display:none}
-  .about-grid,.news-grid,.placement-grid,.research-grid{grid-template-columns:1fr}
-  .stats-grid{grid-template-columns:repeat(3,1fr)}
-  .prog-grid{grid-template-columns:repeat(2,1fr)}
-  .testimonials-grid{grid-template-columns:1fr 1fr}
-  .footer-top{grid-template-columns:1fr 1fr}
-  .partners-logos{grid-template-columns:repeat(3,1fr)}
-  .qa-grid{grid-template-columns:repeat(3,1fr)}
-  .recruiter-logos{grid-template-columns:repeat(3,1fr)}
-  .campus-grid{grid-template-columns:1fr 1fr}
-  .campus-item:first-child{grid-column:span 1;grid-row:span 1}
-  .campus-item:first-child .campus-placeholder{height:240px}
-}
-@media(max-width:640px){
-  .util-bar .inner{flex-direction:column;gap:8px}
-  .util-links{flex-wrap:wrap;justify-content:center}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .prog-grid{grid-template-columns:1fr}
-  .testimonials-grid{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr}
-  .hero-notice{display:none}
-  section{padding:64px 0}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRM Group of Institutions – Excellence in Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="fav icon" href="./assets/images/logo/fav.png">
 </head>
 <body>
+  <div class="util-bar">
+    <div class="inner">
+      <ul class="util-links">
+        <li><a href="#">Admissions 2025</a></li>
+        <li><a href="#">Student Portal</a></li>
+        <li><a href="#">Faculty Portal</a></li>
+        <li><a href="#">Alumni</a></li>
+        <li><a href="#">E-Learning</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div class="util-right">
+        <a href="#">🇮🇳 EN</a>
+        <a href="#">தமிழ்</a>
+        <button class="search-btn" onclick="toggleSearch()"><i class="fa fa-search"></i></button>
+      </div>
+    </div>
+  </div>
 
-<!-- UTILITY BAR -->
-<div class="util-bar">
-  <div class="inner">
-    <ul class="util-links">
-      <li><a href="#">Admissions 2025</a></li>
-      <li><a href="#">Student Portal</a></li>
-      <li><a href="#">Faculty Portal</a></li>
-      <li><a href="#">Alumni</a></li>
-      <li><a href="#">E-Learning</a></li>
-      <li><a href="#">Contact</a></li>
-    </ul>
-    <div class="util-right">
-      <a href="#">🇮🇳 EN</a>
-      <a href="#">தமிழ்</a>
-      <button class="search-btn" onclick="toggleSearch()">🔍</button>
-    </div>
-  </div>
-</div>
-
-<!-- HEADER -->
-<header>
-  <div class="header-inner">
-    <a href="#" class="logo">
-      <div class="logo-emblem">SRM</div>
-      <div class="logo-text">
-        <div class="name">SRM Group of Institutions</div>
-        <div class="tagline">Excellence · Innovation · Leadership</div>
-      </div>
-    </a>
-    <nav>
-      <a href="#" class="active">Home</a>
-      <a href="#">About</a>
-      <div class="has-mega" style="position:relative">
-        <a href="#">Academics ▾</a>
-        <div class="mega-menu">
-          <div class="mega-col">
-            <h4>Engineering</h4>
-            <a href="#">B.Tech Programs</a>
-            <a href="#">M.Tech Programs</a>
-            <a href="#">Ph.D Programs</a>
-            <a href="#">Integrated Programs</a>
-          </div>
-          <div class="mega-col">
-            <h4>Management</h4>
-            <a href="#">MBA / PGDM</a>
-            <a href="#">BBA Programs</a>
-            <a href="#">Executive MBA</a>
-            <a href="#">Online MBA</a>
-          </div>
-          <div class="mega-col">
-            <h4>Sciences & Arts</h4>
-            <a href="#">B.Sc Programs</a>
-            <a href="#">M.Sc Programs</a>
-            <a href="#">Humanities & Arts</a>
-            <a href="#">Commerce & Law</a>
-          </div>
-          <div class="mega-col">
-            <h4>Medical & Health</h4>
-            <a href="#">MBBS</a>
-            <a href="#">BDS / MDS</a>
-            <a href="#">Pharmacy</a>
-            <a href="#">Nursing & Allied</a>
-          </div>
-        </div>
-      </div>
-      <a href="#">Admissions</a>
-      <a href="#">Research</a>
-      <a href="#">Campus Life</a>
-      <a href="#">Placements</a>
-      <a href="#" class="nav-cta">Apply Now →</a>
-    </nav>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-slides">
-    <!-- Slide 1 -->
-    <div class="slide active">
-      <div class="slide-bg"></div>
-      <div class="slide-content">
-        <div class="slide-eyebrow">Admissions Open 2025–26</div>
-        <h1>Shaping Tomorrow's<br><em>Leaders & Innovators</em></h1>
-        <p>Join over 25,000 students across our world-class campuses. Build skills, drive research, and launch your career from one of India's most prestigious institutions.</p>
-        <div class="hero-btns">
-          <a href="#" class="btn-primary">Apply Now →</a>
-          <a href="#" class="btn-outline">Explore Programs</a>
-          <a href="#" class="btn-ghost">Virtual Tour 360°</a>
-        </div>
-      </div>
-    </div>
-    <!-- Slide 2 -->
-    <div class="slide">
-      <div class="slide-bg"></div>
-      <div class="slide-content">
-        <div class="slide-eyebrow">NAAC A++ Accredited</div>
-        <h1>Research That<br><em>Changes the World</em></h1>
-        <p>Over 200+ active research centers. Collaborating with global industries and top universities to solve real-world challenges.</p>
-        <div class="hero-btns">
-          <a href="#" class="btn-primary">Explore Research →</a>
-          <a href="#" class="btn-outline">View Publications</a>
-        </div>
-      </div>
-    </div>
-    <!-- Slide 3 -->
-    <div class="slide">
-      <div class="slide-bg"></div>
-      <div class="slide-content">
-        <div class="slide-eyebrow">Industry Connections</div>
-        <h1>95% Placement<br><em>Track Record</em></h1>
-        <p>Partnerships with 500+ companies globally. Our graduates lead at Google, Microsoft, Infosys, Amazon and the world's top firms.</p>
-        <div class="hero-btns">
-          <a href="#" class="btn-primary">Placement Stats →</a>
-          <a href="#" class="btn-outline">Top Recruiters</a>
-        </div>
-      </div>
-    </div>
-    <!-- Slide 4 -->
-    <div class="slide">
-      <div class="slide-bg"></div>
-      <div class="slide-content">
-        <div class="slide-eyebrow">World-Class Campus Life</div>
-        <h1>A Campus That<br><em>Inspires Every Day</em></h1>
-        <p>State-of-the-art facilities, vibrant student life, international exposure, and a community that celebrates diversity and achievement.</p>
-        <div class="hero-btns">
-          <a href="#" class="btn-primary">Explore Campus →</a>
-          <a href="#" class="btn-outline">Student Clubs & Activities</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="slide-indicators">
-    <div class="indicator active" onclick="goToSlide(0)"></div>
-    <div class="indicator" onclick="goToSlide(1)"></div>
-    <div class="indicator" onclick="goToSlide(2)"></div>
-    <div class="indicator" onclick="goToSlide(3)"></div>
-  </div>
-  <div class="hero-notice">
-    🎓 Applications now open<br>
-    <strong>Last date: March 31, 2025</strong>
-    <span>JEE / CAT / SRMJEEE accepted</span>
-  </div>
-</section>
-
-<!-- QUICK ACCESS -->
-<div class="quick-access">
-  <div class="qa-grid">
-    <a href="#" class="qa-card">
-      <div class="qa-icon">📚</div>
-      <div class="label">Programs</div>
-    </a>
-    <a href="#" class="qa-card">
-      <div class="qa-icon">📝</div>
-      <div class="label">Admission Process</div>
-    </a>
-    <a href="#" class="qa-card">
-      <div class="qa-icon">🏆</div>
-      <div class="label">Scholarships</div>
-    </a>
-    <a href="#" class="qa-card">
-      <div class="qa-icon">🔬</div>
-      <div class="label">Research</div>
-    </a>
-    <a href="#" class="qa-card">
-      <div class="qa-icon">💼</div>
-      <div class="label">Placements</div>
-    </a>
-    <a href="#" class="qa-card">
-      <div class="qa-icon">🌍</div>
-      <div class="label">International</div>
-    </a>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section class="about-section">
-  <div class="section-inner">
-    <div class="about-grid">
-      <div class="about-img-wrap">
-        <div class="about-img-placeholder" style="background:linear-gradient(135deg,#0a1628,#1a3a6b);position:relative;overflow:hidden">
-          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80" alt="SRM Campus" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.7">
-        </div>
-        <div class="about-badge">
-          <div class="num">55+</div>
-          <div class="label">Years of<br>Excellence</div>
-        </div>
-      </div>
-      <div class="about-content">
-        <div class="section-tag">About SRM</div>
-        <h2 class="section-title">A Legacy of <em>Academic Excellence</em></h2>
-        <p class="section-sub">Founded in 1969, SRM Group of Institutions has grown into one of India's premier educational conglomerates, nurturing generations of thinkers, innovators, and leaders.</p>
-        <div class="vm-cards">
-          <div class="vm-card">
-            <h4>Our Vision</h4>
-            <p>To be a globally recognized institution fostering innovation, knowledge, and societal transformation.</p>
-          </div>
-          <div class="vm-card">
-            <h4>Our Mission</h4>
-            <p>Empowering students through quality education, research excellence, and ethical leadership for a sustainable world.</p>
-          </div>
-        </div>
-        <p style="font-size:14px;color:var(--gray-600);line-height:1.8;margin-bottom:28px">With 15+ campuses across India and global partnerships spanning 60+ countries, SRM Group offers an unparalleled educational ecosystem. Our NAAC A++ accreditation, QS World Rankings recognition, and 500+ research publications annually reflect our unwavering commitment to quality.</p>
-        <a href="#" class="btn-navy">Discover Our Story →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROGRAMS -->
-<section class="programs-section">
-  <div class="section-inner">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px">
-      <div>
-        <div class="section-tag" style="color:var(--gold-light)">Academic Excellence</div>
-        <h2 class="section-title" style="color:var(--white)">120+ Programs Across<br><em style="color:var(--gold-light)">6 Faculties</em></h2>
-      </div>
-      <a href="#" class="btn-primary">View All Programs →</a>
-    </div>
-    <div class="prog-grid">
-      <a href="#" class="prog-card">
-        <div class="prog-count">01</div>
-        <span class="prog-icon">⚙️</span>
-        <h3>Engineering & Technology</h3>
-        <p>B.Tech, M.Tech, and Ph.D programs in CSE, ECE, Mechanical, Civil, AI & ML, and 15+ more specializations.</p>
-        <div class="prog-link">Explore Programs →</div>
-      </a>
-      <a href="#" class="prog-card">
-        <div class="prog-count">02</div>
-        <span class="prog-icon">📊</span>
-        <h3>Management & Commerce</h3>
-        <p>MBA, BBA, PGDM programs with specializations in Finance, Marketing, HR, Operations, and Entrepreneurship.</p>
-        <div class="prog-link">Explore Programs →</div>
-      </a>
-      <a href="#" class="prog-card">
-        <div class="prog-count">03</div>
-        <span class="prog-icon">🔬</span>
-        <h3>Sciences & Research</h3>
-        <p>B.Sc and M.Sc in Physics, Chemistry, Biology, Mathematics, Biotechnology, and Data Science.</p>
-        <div class="prog-link">Explore Programs →</div>
-      </a>
-      <a href="#" class="prog-card">
-        <div class="prog-count">04</div>
-        <span class="prog-icon">🎨</span>
-        <h3>Arts, Humanities & Law</h3>
-        <p>BA, MA, LLB, and integrated programs in Literature, Political Science, Psychology, and Sociology.</p>
-        <div class="prog-link">Explore Programs →</div>
-      </a>
-      <a href="#" class="prog-card">
-        <div class="prog-count">05</div>
-        <span class="prog-icon">🏥</span>
-        <h3>Medical & Health Sciences</h3>
-        <p>MBBS, BDS, MDS, Pharmacy, Nursing, Physiotherapy, and allied health science programs.</p>
-        <div class="prog-link">Explore Programs →</div>
-      </a>
-      <a href="#" class="prog-card">
-        <div class="prog-count">06</div>
-        <span class="prog-icon">🎭</span>
-        <h3>Design & Architecture</h3>
-        <p>B.Arch, M.Arch, B.Des programs in product, fashion, interior, and communication design.</p>
-        <div class="prog-link">Explore Programs →</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section class="stats-section">
-  <div class="section-inner">
-    <div class="stats-grid">
-      <div class="stat-item">
-        <span class="stat-icon">👨‍🎓</span>
-        <span class="stat-num">25,000+</span>
-        <span class="stat-label">Students Enrolled</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-icon">📚</span>
-        <span class="stat-num">120+</span>
-        <span class="stat-label">Degree Programs</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-icon">👩‍🏫</span>
-        <span class="stat-num">500+</span>
-        <span class="stat-label">Expert Faculty</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-icon">🔬</span>
-        <span class="stat-num">200+</span>
-        <span class="stat-label">Research Projects</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-icon">🏢</span>
-        <span class="stat-num">95%</span>
-        <span class="stat-label">Placement Rate</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-<section class="research-section">
-  <div class="section-inner">
-    <div style="max-width:560px">
-      <div class="section-tag">Research & Innovation</div>
-      <h2 class="section-title">Pushing the Boundaries of <em>Human Knowledge</em></h2>
-      <p class="section-sub">Our research ecosystem spans fundamental sciences to cutting-edge applied technology, driving breakthroughs that matter.</p>
-    </div>
-    <div class="research-grid">
-      <div class="research-cards">
-        <div class="research-card">
-          <div class="rc-icon">🤖</div>
-          <div class="rc-content">
-            <h4>Centre for AI & Machine Learning</h4>
-            <p>Interdisciplinary research in deep learning, NLP, computer vision and autonomous systems with industry partners.</p>
-          </div>
-        </div>
-        <div class="research-card">
-          <div class="rc-icon">⚡</div>
-          <div class="rc-content">
-            <h4>Energy & Sustainability Lab</h4>
-            <p>Solar energy systems, green hydrogen, and sustainable urban infrastructure research funded by DST and DRDO.</p>
-          </div>
-        </div>
-        <div class="research-card">
-          <div class="rc-icon">🧬</div>
-          <div class="rc-content">
-            <h4>Biomedical Research Institute</h4>
-            <p>Drug discovery, genomics, and precision medicine with collaborations with AIIMS and international pharma giants.</p>
-          </div>
-        </div>
-        <div class="research-card">
-          <div class="rc-icon">🛰️</div>
-          <div class="rc-content">
-            <h4>Advanced Materials & Nano Centre</h4>
-            <p>Materials science, nanotechnology, and semiconductor research with 80+ patents filed in the last 5 years.</p>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="research-highlight">
-          <h3>Research by Numbers</h3>
-          <div class="rh-stat">
-            <div class="l">Research Publications (2024)</div>
-            <div class="n">580+</div>
-          </div>
-          <div class="rh-stat">
-            <div class="l">Patents Filed</div>
-            <div class="n">120+</div>
-          </div>
-          <div class="rh-stat">
-            <div class="l">Research Funding (Crores)</div>
-            <div class="n">₹45Cr</div>
-          </div>
-          <div class="rh-stat">
-            <div class="l">International Collaborations</div>
-            <div class="n">60+</div>
-          </div>
-          <div class="rh-stat">
-            <div class="l">Ph.D Scholars</div>
-            <div class="n">850+</div>
-          </div>
-          <div style="margin-top:24px">
-            <a href="#" class="btn-primary" style="width:100%;justify-content:center">View All Research →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CAMPUS LIFE -->
-<section class="campus-section">
-  <div class="section-inner">
-    <div class="campus-intro">
-      <div>
-        <div class="section-tag">Campus Life</div>
-        <h2 class="section-title">Live, Learn &<br><em>Thrive on Campus</em></h2>
-      </div>
-      <div>
-        <p class="section-sub" style="max-width:380px">State-of-the-art facilities and a vibrant community make SRM campuses a home away from home.</p>
-        <a href="#" class="btn-navy" style="margin-top:16px;display:inline-flex">Explore Campus Life →</a>
-      </div>
-    </div>
-    <div class="campus-grid">
-      <div class="campus-item">
-        <div class="campus-placeholder" style="background:linear-gradient(135deg,#0a1628,#1a3a6b);position:relative;overflow:hidden">
-          <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80" alt="Campus" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div class="campus-label">Main Campus – Chennai</div>
-      </div>
-      <div class="campus-item">
-        <div class="campus-placeholder" style="background:linear-gradient(135deg,#1a3a6b,#0d2248);position:relative;overflow:hidden">
-          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="Sports" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div class="campus-label">Sports Complex</div>
-      </div>
-      <div class="campus-item">
-        <div class="campus-placeholder" style="background:linear-gradient(135deg,#0d2248,#0a1628);position:relative;overflow:hidden">
-          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80" alt="Library" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div class="campus-label">Central Library</div>
-      </div>
-      <div class="campus-item">
-        <div class="campus-placeholder" style="background:linear-gradient(135deg,#1a3a6b,#0a1628);position:relative;overflow:hidden">
-          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80" alt="Events" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div class="campus-label">Cultural Events</div>
-      </div>
-      <div class="campus-item">
-        <div class="campus-placeholder" style="background:linear-gradient(135deg,#0a1628,#1a3a6b);position:relative;overflow:hidden">
-          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Labs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        </div>
-        <div class="campus-label">Advanced Labs</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NEWS & EVENTS -->
-<section class="news-section">
-  <div class="section-inner">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:0">
-      <div>
-        <div class="section-tag">Stay Informed</div>
-        <h2 class="section-title">News &<br><em>Upcoming Events</em></h2>
-      </div>
-      <a href="#" class="btn-navy">View All News →</a>
-    </div>
-    <div class="news-grid">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy)">Latest News & Achievements</h3>
-        </div>
-        <div class="news-list">
-          <div class="news-card">
-            <div class="news-date-box"><span class="day">14</span><span class="month">Mar</span></div>
-            <div>
-              <div class="news-tag">Ranking</div>
-              <div class="news-title">SRM Ranked in Top 50 Engineering Institutions by NIRF 2025</div>
-              <div class="news-meta">Category: Rankings · 3 min read</div>
-            </div>
-          </div>
-          <div class="news-card">
-            <div class="news-date-box" style="background:var(--gold)"><span class="day">08</span><span class="month">Mar</span></div>
-            <div>
-              <div class="news-tag">Achievement</div>
-              <div class="news-title">SRM Researchers Receive ₹12 Crore Grant from DST for Green Hydrogen Project</div>
-              <div class="news-meta">Category: Research · 4 min read</div>
-            </div>
-          </div>
-          <div class="news-card">
-            <div class="news-date-box"><span class="day">02</span><span class="month">Mar</span></div>
-            <div>
-              <div class="news-tag">Admissions</div>
-              <div class="news-title">SRMJEEE 2025 Applications Extended — New Slots Available Across All Campuses</div>
-              <div class="news-meta">Category: Admissions · 2 min read</div>
-            </div>
-          </div>
-          <div class="news-card">
-            <div class="news-date-box"><span class="day">22</span><span class="month">Feb</span></div>
-            <div>
-              <div class="news-tag">Placement</div>
-              <div class="news-title">Google Recruits 48 SRM Students in Highest Package Season Yet</div>
-              <div class="news-meta">Category: Placements · 3 min read</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy)">Upcoming Events</h3>
-          <a href="#" style="font-size:12px;color:var(--gold);text-decoration:none;font-weight:600">Calendar →</a>
-        </div>
-        <div class="events-list">
-          <div class="event-card">
-            <div class="type">Seminar</div>
-            <h4>International AI & Robotics Conference 2025</h4>
-            <div class="when">📅 March 22–24, 2025 · Main Auditorium</div>
-          </div>
-          <div class="event-card">
-            <div class="type">Workshop</div>
-            <h4>Entrepreneurship & Startup Bootcamp</h4>
-            <div class="when">📅 March 28, 2025 · Innovation Hub</div>
-          </div>
-          <div class="event-card">
-            <div class="type">Cultural</div>
-            <h4>SRM Fest – Aaruush 2025 Annual Celebration</h4>
-            <div class="when">📅 April 4–6, 2025 · Sports Grounds</div>
-          </div>
-          <div class="event-card">
-            <div class="type">Placement Drive</div>
-            <h4>Campus Recruitment — TCS, Wipro & HCL</h4>
-            <div class="when">📅 April 10, 2025 · Placement Cell</div>
-          </div>
-          <div class="event-card">
-            <div class="type">Conference</div>
-            <h4>Global Health Sciences Summit 2025</h4>
-            <div class="when">📅 April 18–19, 2025 · Medical Block</div>
-          </div>
-          <div class="event-card">
-            <div class="type">Graduation</div>
-            <h4>17th Annual Convocation Ceremony</h4>
-            <div class="when">📅 May 3, 2025 · Main Campus</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PLACEMENTS -->
-<section class="placement-section">
-  <div class="section-inner">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px">
-      <div>
-        <div class="section-tag" style="color:var(--gold-light)">Career Success</div>
-        <h2 class="section-title">World-Class<br><em style="color:var(--gold-light)">Placement Record</em></h2>
-        <p class="section-sub">Our graduates join the world's most prestigious organizations from day one.</p>
-      </div>
-      <a href="#" class="btn-primary">Full Placement Report →</a>
-    </div>
-    <div class="placement-grid">
-      <div class="placement-stats-col">
-        <div class="p-stat">
-          <div class="num">95%</div>
-          <div class="lbl">Overall Placement Rate</div>
-        </div>
-        <div class="p-stat">
-          <div class="num">₹42 LPA</div>
-          <div class="lbl">Highest Package Offered</div>
-        </div>
-        <div class="p-stat">
-          <div class="num">8.5 LPA</div>
-          <div class="lbl">Average Package (2024)</div>
-        </div>
-        <div class="p-stat">
-          <div class="num">500+</div>
-          <div class="lbl">Recruiting Companies</div>
-        </div>
-      </div>
-      <div class="recruiters">
-        <h3 class="recruiter-title">Top Recruiters & Partners</h3>
-        <div class="recruiter-logos">
-          <div class="r-logo">Google</div>
-          <div class="r-logo">Microsoft</div>
-          <div class="r-logo">Amazon</div>
-          <div class="r-logo">Infosys</div>
-          <div class="r-logo">TCS</div>
-          <div class="r-logo">Wipro</div>
-          <div class="r-logo">Deloitte</div>
-          <div class="r-logo">IBM</div>
-          <div class="r-logo">Cognizant</div>
-          <div class="r-logo">Accenture</div>
-          <div class="r-logo">HCL Tech</div>
-          <div class="r-logo">Oracle</div>
-          <div class="r-logo">Samsung</div>
-          <div class="r-logo">HDFC Bank</div>
-          <div class="r-logo">L&T</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials-section">
-  <div class="section-inner">
-    <div style="text-align:center;margin-bottom:48px">
-      <div class="section-tag" style="justify-content:center">Voices That Matter</div>
-      <h2 class="section-title" style="text-align:center">What Our Community<br><em>Says About Us</em></h2>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testi-card">
-        <div class="testi-badge">Alumni</div>
-        <div class="testi-quote">"</div>
-        <p class="testi-text">SRM gave me more than a degree — it gave me the confidence, the network, and the skillset to take on Google's engineering team. The faculty here truly invests in your growth.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">RA</div>
-          <div class="testi-info">
-            <div class="name">Rahul Arora</div>
-            <div class="role">Software Engineer, Google · B.Tech CSE, 2022</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-badge">Current Student</div>
-        <div class="testi-quote">"</div>
-        <p class="testi-text">The research facilities and the mentorship I've received here are extraordinary. I co-authored a paper in my second year — something I never imagined was possible.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">PS</div>
-          <div class="testi-info">
-            <div class="name">Priya Subramaniam</div>
-            <div class="role">Ph.D Scholar, Biomedical Engineering</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-badge">Recruiter</div>
-        <div class="testi-quote">"</div>
-        <p class="testi-text">SRM consistently produces the most ready-to-deploy talent we've seen. Their graduates come with strong fundamentals, communication skills, and a hunger to learn.</p>
-        <div class="testi-author">
-          <div class="testi-avatar">MK</div>
-          <div class="testi-info">
-            <div class="name">Meera Krishnan</div>
-            <div class="role">HR Director, Infosys BPO</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PARTNERS -->
-<section class="partners-section">
-  <div class="section-inner">
-    <div class="partners-top">
-      <div class="section-tag">Recognition & Partnerships</div>
-      <h2 class="section-title">Accreditations & <em>Global Partners</em></h2>
-    </div>
-    <div class="partners-logos">
-      <div class="p-logo">NAAC A++</div>
-      <div class="p-logo">QS Rankings</div>
-      <div class="p-logo">NIRF Top 50</div>
-      <div class="p-logo">NBA Accredited</div>
-      <div class="p-logo">UGC Recognized</div>
-      <div class="p-logo">AICTE Approved</div>
-      <div class="p-logo">MIT Partnership</div>
-      <div class="p-logo">IIT Research</div>
-      <div class="p-logo">Stanford Collab</div>
-      <div class="p-logo">NUS Singapore</div>
-      <div class="p-logo">BITS Alliance</div>
-      <div class="p-logo">WHO Accredited</div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="section-inner cta-inner">
-    <div class="section-tag">Begin Your Journey</div>
-    <h2>Start Your Journey<br><em>With SRM Today</em></h2>
-    <p>Join 25,000+ students who chose excellence. Applications for 2025–26 are now open. Seats are limited — secure yours today.</p>
-    <div class="cta-buttons">
-      <a href="#" class="btn-primary" style="font-size:15px;padding:16px 36px">Apply Now →</a>
-      <a href="#" class="btn-outline" style="font-size:15px;padding:16px 36px">Download Brochure</a>
-      <a href="#" class="btn-ghost" style="font-size:15px;padding:16px 36px">Visit Campus</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-top">
-    <div class="footer-brand">
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
       <a href="#" class="logo">
-        <div class="logo-emblem">SRM</div>
+        <div class="logo-emblem">
+          <img src="./assets/images/logo/logo.png" alt="">
+        </div>
         <div class="logo-text">
-          <div class="name" style="font-size:18px">SRM Group</div>
-          <div class="tagline">of Institutions</div>
+          <div class="name">SRM Group of Institutions</div>
+          <div class="tagline">Ramapuram | West Mambalam | Tiruchirappalli</div>
         </div>
       </a>
-      <p style="margin-top:16px">Building generations of leaders since 1969. A world-class institution committed to excellence in education, research, and service.</p>
-      <div class="footer-social">
-        <a href="#" class="social-btn">f</a>
-        <a href="#" class="social-btn">in</a>
-        <a href="#" class="social-btn">𝕏</a>
-        <a href="#" class="social-btn">▶</a>
-        <a href="#" class="social-btn">📷</a>
+      <nav>
+        <a href="#" class="active">Home</a>
+        <a href="#">About</a>
+        <div class="has-mega" style="position:relative">
+          <a href="#">Academics ▾</a>
+          <div class="mega-menu">
+            <div class="mega-col">
+              <h4>Engineering</h4>
+              <a href="#">B.Tech Programs</a>
+              <a href="#">M.Tech Programs</a>
+              <a href="#">Ph.D Programs</a>
+              <a href="#">Integrated Programs</a>
+            </div>
+            <div class="mega-col">
+              <h4>Management</h4>
+              <a href="#">MBA / PGDM</a>
+              <a href="#">BBA Programs</a>
+              <a href="#">Executive MBA</a>
+              <a href="#">Online MBA</a>
+            </div>
+            <div class="mega-col">
+              <h4>Sciences & Arts</h4>
+              <a href="#">B.Sc Programs</a>
+              <a href="#">M.Sc Programs</a>
+              <a href="#">Humanities & Arts</a>
+              <a href="#">Commerce & Law</a>
+            </div>
+            <div class="mega-col">
+              <h4>Medical & Health</h4>
+              <a href="#">MBBS</a>
+              <a href="#">BDS / MDS</a>
+              <a href="#">Pharmacy</a>
+              <a href="#">Nursing & Allied</a>
+            </div>
+          </div>
+        </div>
+        <a href="#">Admissions</a>
+        <a href="#">Research</a>
+        <a href="#">Campus Life</a>
+        <a href="#">Placements</a>
+        <a href="#" class="nav-cta">Apply Now →</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-slides">
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="slide-eyebrow">Admissions Open 2025–26</div>
+          <h1>Shaping Tomorrow's<br><em>Leaders & Innovators</em></h1>
+          <p>Join over 25,000 students across our world-class campuses. Build skills, drive research, and launch your career from one of India's most prestigious institutions.</p>
+          <div class="hero-btns">
+            <a href="#" class="btn-primary">Apply Now →</a>
+            <a href="#" class="btn-outline">Explore Programs</a>
+            <a href="#" class="btn-ghost">Virtual Tour 360°</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="slide-eyebrow">NAAC A++ Accredited</div>
+          <h1>Research That<br><em>Changes the World</em></h1>
+          <p>Over 200+ active research centers. Collaborating with global industries and top universities to solve real-world challenges.</p>
+          <div class="hero-btns">
+            <a href="#" class="btn-primary">Explore Research →</a>
+            <a href="#" class="btn-outline">View Publications</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="slide-eyebrow">Industry Connections</div>
+          <h1>95% Placement<br><em>Track Record</em></h1>
+          <p>Partnerships with 500+ companies globally. Our graduates lead at Google, Microsoft, Infosys, Amazon and the world's top firms.</p>
+          <div class="hero-btns">
+            <a href="#" class="btn-primary">Placement Stats →</a>
+            <a href="#" class="btn-outline">Top Recruiters</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 4 -->
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="slide-eyebrow">World-Class Campus Life</div>
+          <h1>A Campus That<br><em>Inspires Every Day</em></h1>
+          <p>State-of-the-art facilities, vibrant student life, international exposure, and a community that celebrates diversity and achievement.</p>
+          <div class="hero-btns">
+            <a href="#" class="btn-primary">Explore Campus →</a>
+            <a href="#" class="btn-outline">Student Clubs & Activities</a>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="footer-col">
-      <h4>About SRM</h4>
-      <ul>
-        <li><a href="#">Our History</a></li>
-        <li><a href="#">Vision & Mission</a></li>
-        <li><a href="#">Leadership Team</a></li>
-        <li><a href="#">Accreditations</a></li>
-        <li><a href="#">Annual Reports</a></li>
-      </ul>
+    <div class="slide-indicators">
+      <div class="indicator active" onclick="goToSlide(0)"></div>
+      <div class="indicator" onclick="goToSlide(1)"></div>
+      <div class="indicator" onclick="goToSlide(2)"></div>
+      <div class="indicator" onclick="goToSlide(3)"></div>
     </div>
-    <div class="footer-col">
-      <h4>Academics</h4>
-      <ul>
-        <li><a href="#">All Programs</a></li>
-        <li><a href="#">Admissions</a></li>
-        <li><a href="#">Scholarships</a></li>
-        <li><a href="#">Academic Calendar</a></li>
-        <li><a href="#">E-Learning Portal</a></li>
-      </ul>
+    <div class="hero-notice">
+      Applications now open<br>
+      <strong>Last date: March 31, 2025</strong>
+      <span>JEE / CAT / SRMJEEE accepted</span>
     </div>
-    <div class="footer-col">
-      <h4>Resources</h4>
-      <ul>
-        <li><a href="#">Research & Journals</a></li>
-        <li><a href="#">Central Library</a></li>
-        <li><a href="#">Innovation Hub</a></li>
-        <li><a href="#">Student Clubs</a></li>
-        <li><a href="#">Sports Facilities</a></li>
-      </ul>
-    </div>
-    <div class="footer-col footer-contact">
-      <h4>Contact Us</h4>
-      <p><strong>SRM Nagar, Kattankulathur</strong><br>Chengalpattu District<br>Tamil Nadu – 603203</p>
-      <p style="margin-top:12px"><strong>📞</strong> +91 44 2745 6999</p>
-      <p><strong>✉️</strong> admissions@srmist.edu.in</p>
-      <p style="margin-top:16px;font-size:12px;color:#4a5668">🗺️ <a href="#" style="color:var(--gold-light);text-decoration:none">View on Google Maps</a></p>
-    </div>
-  </div>
-  <div style="border-top:1px solid rgba(255,255,255,0.05)">
-    <div class="accred-strip">
-      <span style="font-size:11px;color:#4a5668;margin-right:8px;text-transform:uppercase;letter-spacing:0.06em">Accredited by:</span>
-      <div class="accred-item">NAAC A++</div>
-      <div class="accred-item">NBA</div>
-      <div class="accred-item">UGC</div>
-      <div class="accred-item">AICTE</div>
-      <div class="accred-item">QS Ranked</div>
-      <div class="accred-item">NIRF Top 50</div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 SRM Group of Institutions. All Rights Reserved.</p>
-    <div class="footer-bottom-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Use</a>
-      <a href="#">Sitemap</a>
-      <a href="#">Accessibility</a>
-      <a href="#">RTI</a>
-    </div>
-  </div>
-</footer>
+  </section>
 
-<!-- ADMISSION POPUP -->
-<div class="popup-overlay" id="admissionPopup">
-  <div class="popup-box">
-    <div class="popup-header">
-      <button class="popup-close" onclick="closePopup()">✕</button>
-      <h3>🎓 Admissions 2025–26 Open</h3>
-      <p>Limited seats available. Register your interest now.</p>
+  <!-- QUICK ACCESS -->
+  <div class="quick-access">
+    <div class="qa-grid">
+      <a href="#" class="qa-card">
+        <div class="qa-icon"><i class="fas fa-book"></i></div>
+        <div class="label">Programs</div>
+      </a>
+      <a href="#" class="qa-card">
+        <div class="qa-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="label">Admission Process</div>
+      </a>
+      <a href="#" class="qa-card">
+        <div class="qa-icon"><i class="fas fa-trophy"></i></div>
+        <div class="label">Scholarships</div>
+      </a>
+      <a href="#" class="qa-card">
+        <div class="qa-icon"><i class="fas fa-flask"></i></div>
+        <div class="label">Research</div>
+      </a>
+      <a href="#" class="qa-card">
+        <div class="qa-icon"><i class="fas fa-briefcase"></i></div>
+        <div class="label">Placements</div>
+      </a>
+      <a href="#" class="qa-card">
+        <div class="qa-icon"><i class="fas fa-globe"></i></div>
+        <div class="label">International</div>
+      </a>
     </div>
-    <div class="popup-body">
-      <p>Get early access to application forms, scholarship info, and personalized program guidance — straight to your inbox.</p>
-      <div class="popup-form">
-        <input type="text" placeholder="Full Name *">
-        <input type="email" placeholder="Email Address *">
-        <input type="tel" placeholder="Mobile Number *">
-        <select>
-          <option value="">Select Program of Interest</option>
-          <option>B.Tech – Engineering</option>
-          <option>MBA – Management</option>
-          <option>MBBS – Medical</option>
-          <option>B.Sc – Sciences</option>
-          <option>B.Arch – Architecture</option>
-          <option>BBA – Commerce</option>
-        </select>
-        <button onclick="closePopup()">Submit & Get Brochure →</button>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <div class="about-img-placeholder" style="background:linear-gradient(135deg,#0a1628,#1a3a6b);position:relative;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80" alt="SRM Campus" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.7">
+          </div>
+          <div class="about-badge">
+            <div class="num">55+</div>
+            <div class="label">Years of<br>Excellence</div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-tag">About SRM</div>
+          <h2 class="section-title">A Legacy of <em>Academic Excellence</em></h2>
+          <p class="section-sub">Founded in 1969, SRM Group of Institutions has grown into one of India's premier educational conglomerates, nurturing generations of thinkers, innovators, and leaders.</p>
+          <div class="vm-cards">
+            <div class="vm-card">
+              <h4>Our Vision</h4>
+              <p>To be a globally recognized institution fostering innovation, knowledge, and societal transformation.</p>
+            </div>
+            <div class="vm-card">
+              <h4>Our Mission</h4>
+              <p>Empowering students through quality education, research excellence, and ethical leadership for a sustainable world.</p>
+            </div>
+          </div>
+          <p style="font-size:14px;color:var(--gray-600);line-height:1.8;margin-bottom:28px">With 15+ campuses across India and global partnerships spanning 60+ countries, SRM Group offers an unparalleled educational ecosystem. Our NAAC A++ accreditation, QS World Rankings recognition, and 500+ research publications annually reflect our unwavering commitment to quality.</p>
+          <a href="#" class="btn-navy">Discover Our Story →</a>
+        </div>
       </div>
-      <div class="popup-skip" onclick="closePopup()">No thanks, I'll explore on my own</div>
+    </div>
+  </section>
+
+  <section class="leadership-section" style="border-top:1px solid #e3e3e3;">
+        <div class="section-inner">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:50px;">
+              <div>
+                <div class="section-tag" style="color:var(--gold-light)">Visionary Leadership</div>
+                <h2 class="section-title">Guided by <em style="color:var(--gold-light)">Experienced Leaders</em></h2>
+              </div>
+          </div>
+        <div class="signature-tier">
+            
+            <div class="sig-card founder-theme">
+                <div class="sig-photo">
+                    <img src="./assets/images/leaders/founder.webp">
+                    <div class="sig-badge">1985</div>
+                </div>
+                <div class="sig-content">
+                    <span class="sig-rank">Chancellor / Founder</span>
+                    <h2 class="sig-name">Dr. T. R. Paarivendhar</h2>
+                    <p class="sig-excerpt">"Education is the most powerful weapon which you can use to change the world."</p>
+                    <div class="sig-footer">
+                        <span class="sig-legacy">Legacy of 40+ Years</span>
+                        <div class="sig-social">
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sig-card chairman-theme">
+                <div class="sig-photo">
+                    <img src="./assets/images/leaders/chairman.jpg">
+                </div>
+                <div class="sig-content">
+                    <span class="sig-rank">Chairman - Trichy & Ramapuram Campus</span>
+                    <h2 class="sig-name">Dr. R. Shivakumar</h2>
+                    <p class="sig-excerpt">"Advancing global healthcare and education through sustainable innovation."</p>
+                    <div class="sig-footer">
+                        <span class="sig-legacy">Strategic Growth</span>
+                        <div class="sig-social">
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sig-card co-chairman-theme">
+                <div class="sig-photo">
+                    <img src="./assets/images/leaders/vice chairman.jpg">
+                </div>
+                <div class="sig-content">
+                    <span class="sig-rank">Co-Chairman</span>
+                    <h2 class="sig-name">Mr.S.Niranjan</h2>
+                    <p class="sig-excerpt">"Integrating technology and research to empower the next generation."</p>
+                    <div class="sig-footer">
+                        <span class="sig-legacy">Digital Transformation</span>
+                        <div class="sig-social">
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="board-header">
+            <h2 class="section-title">Our Board <em style="color:var(--gold-light)">Members</em></h2>
+        </div>
+
+        <div class="board-tier">
+            <div class="shield-card">
+                <div class="shield-img">
+                    <img src="./assets/images/leaders/cd.webp" alt="">
+                </div>
+                <div class="shield-body">
+                    <span class="s-rank">Chief Director</span>
+                    <h4>Prof.N.Sethuraman</h4>
+                </div>
+            </div>
+            <div class="shield-card">
+                <div class="shield-img">
+                    <img src="./assets/images/leaders/vicechan.webp" alt="">
+                </div>
+                <div class="shield-body">
+                    <span class="s-rank">Vice Chancellor</span>
+                    <h4>Dr. C. Muthamizhchelvan</h4>
+                </div>
+            </div>
+            <div class="shield-card">
+                <div class="shield-img">
+                    <img src="./assets/images/leaders/pvc.webp" alt="">
+                </div>
+                <div class="shield-body">
+                    <span class="s-rank">Pro Vice Chancellor</span>
+                    <h4>Dr.Md.Sameeruddin Khan</h4>
+                </div>
+            </div>
+            <div class="shield-card">
+                <div class="shield-img">
+                    <img src="./assets/images/leaders/registrar.webp" alt="">
+                </div>
+                <div class="shield-body">
+                    <span class="s-rank">Registrar</span>
+                    <h4>Dr. S . Ponnusamy</h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs-section">
+    <div class="section-inner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px">
+        <div>
+          <div class="section-tag" style="color:var(--gold-light)">Academic Excellence</div>
+          <h2 class="section-title" style="color:var(--white)">120+ Programs Across<br><em style="color:var(--gold-light)">6 Faculties</em></h2>
+        </div>
+        <a href="#" class="btn-primary">View All Programs →</a>
+      </div>
+      <div class="prog-grid">
+        <a href="#" class="prog-card">
+          <div class="prog-count">01</div>
+          <span class="prog-icon"><i class="fa fa-cogs"></i></span>
+          <h3>Engineering & Technology</h3>
+          <p>B.Tech, M.Tech, and Ph.D programs in CSE, ECE, Mechanical, Civil, AI & ML, and 15+ more specializations.</p>
+          <div class="prog-link">Explore Programs →</div>
+        </a>
+        <a href="#" class="prog-card">
+          <div class="prog-count">02</div>
+          <span class="prog-icon"><i class="fa fa-chart-line"></i></span>
+          <h3>Management & Commerce</h3>
+          <p>MBA, BBA, PGDM programs with specializations in Finance, Marketing, HR, Operations, and Entrepreneurship.</p>
+          <div class="prog-link">Explore Programs →</div>
+        </a>
+        <a href="#" class="prog-card">
+          <div class="prog-count">03</div>
+          <span class="prog-icon"><i class="fa fa-flask"></i></span>
+          <h3>Sciences & Research</h3>
+          <p>B.Sc and M.Sc in Physics, Chemistry, Biology, Mathematics, Biotechnology, and Data Science.</p>
+          <div class="prog-link">Explore Programs →</div>
+        </a>
+        <a href="#" class="prog-card">
+          <div class="prog-count">04</div>
+          <span class="prog-icon"><i class="fa fa-palette"></i></span>
+          <h3>Arts, Humanities & Law</h3>
+          <p>BA, MA, LLB, and integrated programs in Literature, Political Science, Psychology, and Sociology.</p>
+          <div class="prog-link">Explore Programs →</div>
+        </a>
+        <a href="#" class="prog-card">
+          <div class="prog-count">05</div>
+          <span class="prog-icon"><i class="fa fa-hospital"></i></span>
+          <h3>Medical & Health Sciences</h3>
+          <p>MBBS, BDS, MDS, Pharmacy, Nursing, Physiotherapy, and allied health science programs.</p>
+          <div class="prog-link">Explore Programs →</div>
+        </a>
+        <a href="#" class="prog-card">
+          <div class="prog-count">06</div>
+          <span class="prog-icon"><i class="fa fa-theater-masks"></i></span>
+          <h3>Design & Architecture</h3>
+          <p>B.Arch, M.Arch, B.Des programs in product, fashion, interior, and communication design.</p>
+          <div class="prog-link">Explore Programs →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="section-inner">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-icon"><i class="fas fa-user-graduate"></i></span>
+          <span class="stat-num">25,000+</span>
+          <span class="stat-label">Students Enrolled</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon"><i class="fas fa-book"></i></span>
+          <span class="stat-num">120+</span>
+          <span class="stat-label">Degree Programs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Expert Faculty</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon"><i class="fas fa-microscope"></i></span>
+          <span class="stat-num">200+</span>
+          <span class="stat-label">Research Projects</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon"><i class="fas fa-building"></i></span>
+          <span class="stat-num">95%</span>
+          <span class="stat-label">Placement Rate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="research-section">
+    <div class="section-inner">
+      <div style="max-width:560px">
+        <div class="section-tag">Research & Innovation</div>
+        <h2 class="section-title">Pushing the Boundaries of <em>Human Knowledge</em></h2>
+        <p class="section-sub">Our research ecosystem spans fundamental sciences to cutting-edge applied technology, driving breakthroughs that matter.</p>
+      </div>
+      <div class="research-grid">
+        <div class="research-cards">
+          <div class="research-card">
+            <div class="rc-icon"><i class="fa fa-robot"></i></div>
+            <div class="rc-content">
+              <h4>Centre for AI & Machine Learning</h4>
+              <p>Interdisciplinary research in deep learning, NLP, computer vision and autonomous systems with industry partners.</p>
+            </div>
+          </div>
+          <div class="research-card">
+            <div class="rc-icon"><i class="fa fa-bolt"></i></div>
+            <div class="rc-content">
+              <h4>Energy & Sustainability Lab</h4>
+              <p>Solar energy systems, green hydrogen, and sustainable urban infrastructure research funded by DST and DRDO.</p>
+            </div>
+          </div>
+          <div class="research-card">
+            <div class="rc-icon"><i class="fa fa-dna"></i></div>
+            <div class="rc-content">
+              <h4>Biomedical Research Institute</h4>
+              <p>Drug discovery, genomics, and precision medicine with collaborations with AIIMS and international pharma giants.</p>
+            </div>
+          </div>
+          <div class="research-card">
+            <div class="rc-icon"><i class="fa fa-satellite"></i></div>
+            <div class="rc-content">
+              <h4>Advanced Materials & Nano Centre</h4>
+              <p>Materials science, nanotechnology, and semiconductor research with 80+ patents filed in the last 5 years.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="research-highlight">
+            <h3>Research by Numbers</h3>
+            <div class="rh-stat">
+              <div class="l">Research Publications (2024)</div>
+              <div class="n">580+</div>
+            </div>
+            <div class="rh-stat">
+              <div class="l">Patents Filed</div>
+              <div class="n">120+</div>
+            </div>
+            <div class="rh-stat">
+              <div class="l">Research Funding (Crores)</div>
+              <div class="n">₹45Cr</div>
+            </div>
+            <div class="rh-stat">
+              <div class="l">International Collaborations</div>
+              <div class="n">60+</div>
+            </div>
+            <div class="rh-stat">
+              <div class="l">Ph.D Scholars</div>
+              <div class="n">850+</div>
+            </div>
+            <div style="margin-top:24px">
+              <a href="#" class="btn-primary" style="width:100%;justify-content:center">View All Research →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPUS LIFE -->
+  <section class="campus-section">
+    <div class="section-inner">
+      <div class="campus-intro">
+        <div>
+          <div class="section-tag">Campus Life</div>
+          <h2 class="section-title">Live, Learn &<br><em>Thrive on Campus</em></h2>
+        </div>
+        <div>
+          <p class="section-sub" style="max-width:380px">State-of-the-art facilities and a vibrant community make SRM campuses a home away from home.</p>
+          <a href="#" class="btn-navy" style="margin-top:16px;display:inline-flex">Explore Campus Life →</a>
+        </div>
+      </div>
+      <div class="campus-grid">
+        <div class="campus-item">
+          <div class="campus-placeholder" style="background:linear-gradient(135deg,#0a1628,#1a3a6b);position:relative;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80" alt="Campus" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="campus-label">Main Campus – Trichy</div>
+        </div>
+        <div class="campus-item">
+          <div class="campus-placeholder" style="background:linear-gradient(135deg,#1a3a6b,#0d2248);position:relative;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="Sports" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="campus-label">Sports Complex</div>
+        </div>
+        <div class="campus-item">
+          <div class="campus-placeholder" style="background:linear-gradient(135deg,#0d2248,#0a1628);position:relative;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80" alt="Library" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="campus-label">Central Library</div>
+        </div>
+        <div class="campus-item">
+          <div class="campus-placeholder" style="background:linear-gradient(135deg,#1a3a6b,#0a1628);position:relative;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80" alt="Events" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="campus-label">Cultural Events</div>
+        </div>
+        <div class="campus-item">
+          <div class="campus-placeholder" style="background:linear-gradient(135deg,#0a1628,#1a3a6b);position:relative;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="Labs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="campus-label">Advanced Labs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS & EVENTS -->
+  <section class="news-section">
+    <div class="section-inner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:0">
+        <div>
+          <div class="section-tag">Stay Informed</div>
+          <h2 class="section-title">News &<br><em>Upcoming Events</em></h2>
+        </div>
+        <a href="#" class="btn-navy">View All News →</a>
+      </div>
+      <div class="news-grid">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy)">Latest News & Achievements</h3>
+          </div>
+          <div class="news-list">
+            <div class="news-card">
+              <div class="news-date-box"><span class="day">14</span><span class="month">Mar</span></div>
+              <div>
+                <div class="news-tag">Ranking</div>
+                <div class="news-title">SRM Ranked in Top 50 Engineering Institutions by NIRF 2025</div>
+                <div class="news-meta">Category: Rankings · 3 min read</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-date-box" style="background:var(--gold)"><span class="day">08</span><span class="month" style="color:white;">Mar</span></div>
+              <div>
+                <div class="news-tag">Achievement</div>
+                <div class="news-title">SRM Researchers Receive ₹12 Crore Grant from DST for Green Hydrogen Project</div>
+                <div class="news-meta">Category: Research · 4 min read</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-date-box"><span class="day">02</span><span class="month">Mar</span></div>
+              <div>
+                <div class="news-tag">Admissions</div>
+                <div class="news-title">SRMJEEE 2025 Applications Extended — New Slots Available Across All Campuses</div>
+                <div class="news-meta">Category: Admissions · 2 min read</div>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-date-box"><span class="day">22</span><span class="month">Feb</span></div>
+              <div>
+                <div class="news-tag">Placement</div>
+                <div class="news-title">Google Recruits 48 SRM Students in Highest Package Season Yet</div>
+                <div class="news-meta">Category: Placements · 3 min read</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy)">Upcoming Events</h3>
+            <a href="#" style="font-size:12px;color:var(--gold);text-decoration:none;font-weight:600">Calendar →</a>
+          </div>
+          <div class="events-list">
+            <div class="event-card">
+              <div class="type">Seminar</div>
+              <h4>International AI & Robotics Conference 2025</h4>
+              <div class="when"><i class="fa fa-calender"></i> March 22–24, 2025 · Main Auditorium</div>
+            </div>
+            <div class="event-card">
+              <div class="type">Workshop</div>
+              <h4>Entrepreneurship & Startup Bootcamp</h4>
+              <div class="when"><i class="fa fa-calender"></i> March 28, 2025 · Innovation Hub</div>
+            </div>
+            <div class="event-card">
+              <div class="type">Cultural</div>
+              <h4>SRM Fest – Aaruush 2025 Annual Celebration</h4>
+              <div class="when"><i class="fa fa-calender"></i> April 4–6, 2025 · Sports Grounds</div>
+            </div>
+            <div class="event-card">
+              <div class="type">Placement Drive</div>
+              <h4>Campus Recruitment — TCS, Wipro & HCL</h4>
+              <div class="when"><i class="fa fa-calender"></i> April 10, 2025 · Placement Cell</div>
+            </div>
+            <div class="event-card">
+              <div class="type">Conference</div>
+              <h4>Global Health Sciences Summit 2025</h4>
+              <div class="when"><i class="fa fa-calender"></i> April 18–19, 2025 · Medical Block</div>
+            </div>
+            <div class="event-card">
+              <div class="type">Graduation</div>
+              <h4>17th Annual Convocation Ceremony</h4>
+              <div class="when"><i class="fa fa-calender"></i> May 3, 2025 · Main Campus</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACEMENTS -->
+  <section class="placement-section">
+    <div class="section-inner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px">
+        <div>
+          <div class="section-tag" style="color:var(--gold-light)">Career Success</div>
+          <h2 class="section-title">World-Class<br><em style="color:var(--gold-light)">Placement Record</em></h2>
+          <p class="section-sub">Our graduates join the world's most prestigious organizations from day one.</p>
+        </div>
+        <a href="#" class="btn-primary">Full Placement Report →</a>
+      </div>
+      <div class="placement-grid">
+        <div class="placement-stats-col">
+          <div class="p-stat">
+            <div class="num">95%</div>
+            <div class="lbl">Overall Placement Rate</div>
+          </div>
+          <div class="p-stat">
+            <div class="num">₹42 LPA</div>
+            <div class="lbl">Highest Package Offered</div>
+          </div>
+          <div class="p-stat">
+            <div class="num">8.5 LPA</div>
+            <div class="lbl">Average Package (2024)</div>
+          </div>
+          <div class="p-stat">
+            <div class="num">500+</div>
+            <div class="lbl">Recruiting Companies</div>
+          </div>
+        </div>
+        <div class="recruiters">
+          <h3 class="recruiter-title">Top Recruiters & Partners</h3>
+          <div class="recruiter-logos">
+            <div class="r-logo">Google</div>
+            <div class="r-logo">Microsoft</div>
+            <div class="r-logo">Amazon</div>
+            <div class="r-logo">Infosys</div>
+            <div class="r-logo">TCS</div>
+            <div class="r-logo">Wipro</div>
+            <div class="r-logo">Deloitte</div>
+            <div class="r-logo">IBM</div>
+            <div class="r-logo">Cognizant</div>
+            <div class="r-logo">Accenture</div>
+            <div class="r-logo">HCL Tech</div>
+            <div class="r-logo">Oracle</div>
+            <div class="r-logo">Samsung</div>
+            <div class="r-logo">HDFC Bank</div>
+            <div class="r-logo">L&T</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:48px">
+        <div class="section-tag" style="justify-content:center">Voices That Matter</div>
+        <h2 class="section-title" style="text-align:center">What Our Community<br><em>Says About Us</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-badge">Alumni</div>
+          <div class="testi-quote">"</div>
+          <p class="testi-text">SRM gave me more than a degree — it gave me the confidence, the network, and the skillset to take on Google's engineering team. The faculty here truly invests in your growth.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RA</div>
+            <div class="testi-info">
+              <div class="name">Rahul Arora</div>
+              <div class="role">Software Engineer, Google · B.Tech CSE, 2022</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-badge">Current Student</div>
+          <div class="testi-quote">"</div>
+          <p class="testi-text">The research facilities and the mentorship I've received here are extraordinary. I co-authored a paper in my second year — something I never imagined was possible.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">PS</div>
+            <div class="testi-info">
+              <div class="name">Priya Subramaniam</div>
+              <div class="role">Ph.D Scholar, Biomedical Engineering</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-badge">Recruiter</div>
+          <div class="testi-quote">"</div>
+          <p class="testi-text">SRM consistently produces the most ready-to-deploy talent we've seen. Their graduates come with strong fundamentals, communication skills, and a hunger to learn.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MK</div>
+            <div class="testi-info">
+              <div class="name">Meera Krishnan</div>
+              <div class="role">HR Director, Infosys BPO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners-section">
+    <div class="section-inner">
+      <div class="partners-top">
+        <div class="section-tag">Recognition & Partnerships</div>
+        <h2 class="section-title">Accreditations & <em>Global Partners</em></h2>
+      </div>
+      <div class="partners-logos">
+        <div class="p-logo">NAAC A++</div>
+        <div class="p-logo">QS Rankings</div>
+        <div class="p-logo">NIRF Top 50</div>
+        <div class="p-logo">NBA Accredited</div>
+        <div class="p-logo">UGC Recognized</div>
+        <div class="p-logo">AICTE Approved</div>
+        <div class="p-logo">MIT Partnership</div>
+        <div class="p-logo">IIT Research</div>
+        <div class="p-logo">Stanford Collab</div>
+        <div class="p-logo">NUS Singapore</div>
+        <div class="p-logo">BITS Alliance</div>
+        <div class="p-logo">WHO Accredited</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="section-inner cta-inner">
+      <div class="section-tag">Begin Your Journey</div>
+      <h2>Start Your Journey<br><em>With SRM Today</em></h2>
+      <p>Join 25,000+ students who chose excellence. Applications for 2025–26 are now open. Seats are limited — secure yours today.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-primary" style="font-size:15px;padding:16px 36px">Apply Now →</a>
+        <a href="#" class="btn-outline" style="font-size:15px;padding:16px 36px">Download Brochure</a>
+        <a href="#" class="btn-ghost" style="font-size:15px;padding:16px 36px">Visit Campus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-emblem">
+            <img src="./assets/images/logo/logo.png" alt="">
+          </div>
+          <div class="logo-text">
+            <div class="name" style="font-size:18px">SRM Group of Institutions</div>
+            <div class="tagline">Ramapuram | West Mambalam | Tiruchirappalli</div>
+          </div>
+        </a>
+        <p style="margin-top:16px">Building generations of leaders since 1969. A world-class institution committed to excellence in education, research, and service.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>About SRM</h4>
+        <ul>
+          <li><a href="#">Our History</a></li>
+          <li><a href="#">Vision & Mission</a></li>
+          <li><a href="#">Leadership Team</a></li>
+          <li><a href="#">Accreditations</a></li>
+          <li><a href="#">Annual Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="#">All Programs</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Scholarships</a></li>
+          <li><a href="#">Academic Calendar</a></li>
+          <li><a href="#">E-Learning Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Research & Journals</a></li>
+          <li><a href="#">Central Library</a></li>
+          <li><a href="#">Innovation Hub</a></li>
+          <li><a href="#">Student Clubs</a></li>
+          <li><a href="#">Sports Facilities</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact Us</h4>
+        <p><strong>SRM Nagar Irungalur</strong><br>Trichy District<br>Tamil Nadu – 603203</p>
+        <p style="margin-top:12px"><strong><i class="fa fa-phone"></i></strong> +91 44 2745 6999</p>
+        <p><strong><i class="fa fa-envelope"></i></strong> admissions@srmist.edu.in</p>
+        <p style="margin-top:16px;font-size:12px;"><i class="fa fa-location-dot" style="color:#aab4c8;"></i> <a href="#" style="color:#6a7888;text-decoration:none">View on Google Maps</a></p>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.05)">
+      <div class="accred-strip">
+        <span style="font-size:11px;color:#4a5668;margin-right:8px;text-transform:uppercase;letter-spacing:0.06em">Accredited by:</span>
+        <div class="accred-item">NAAC A++</div>
+        <div class="accred-item">NBA</div>
+        <div class="accred-item">UGC</div>
+        <div class="accred-item">AICTE</div>
+        <div class="accred-item">QS Ranked</div>
+        <div class="accred-item">NIRF Top 50</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SRM Group of Institutions. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Accessibility</a>
+        <a href="#">RTI</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADMISSION POPUP -->
+  <div class="popup-overlay" id="admissionPopup">
+    <div class="popup-box">
+      <div class="popup-header">
+        <button class="popup-close" onclick="closePopup()">✕</button>
+        <h3><i class="fa fa-graduation-cap"></i> Admissions 2025–26 Open</h3>
+        <p>Limited seats available. Register your interest now.</p>
+      </div>
+      <div class="popup-body">
+        <p>Get early access to application forms, scholarship info, and personalized program guidance — straight to your inbox.</p>
+        <div class="popup-form">
+          <input type="text" placeholder="Full Name *">
+          <input type="email" placeholder="Email Address *">
+          <input type="tel" placeholder="Mobile Number *">
+          <select>
+            <option value="">Select Program of Interest</option>
+            <option>B.Tech – Engineering</option>
+            <option>MBA – Management</option>
+            <option>MBBS – Medical</option>
+            <option>B.Sc – Sciences</option>
+            <option>B.Arch – Architecture</option>
+            <option>BBA – Commerce</option>
+          </select>
+          <button onclick="closePopup()">Submit & Get Brochure →</button>
+        </div>
+        <div class="popup-skip" onclick="closePopup()">No thanks, I'll explore on my own</div>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- SEARCH OVERLAY -->
-<div class="search-overlay" id="searchOverlay">
-  <button class="search-close" onclick="toggleSearch()">✕</button>
-  <div class="search-box-wrap">
-    <p style="color:rgba(255,255,255,0.4);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px">Search SRM</p>
-    <input type="text" placeholder="Search programs, news, research…" id="searchInput" autofocus>
-    <p style="color:rgba(255,255,255,0.25);font-size:12px;margin-top:16px">Press Enter to search · Esc to close</p>
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="search-close" onclick="toggleSearch()">✕</button>
+    <div class="search-box-wrap">
+      <p style="color:rgba(255,255,255,0.4);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px">Search SRM</p>
+      <input type="text" placeholder="Search programs, news, research…" id="searchInput" autofocus>
+      <p style="color:rgba(255,255,255,0.25);font-size:12px;margin-top:16px">Press Enter to search · Esc to close</p>
+    </div>
   </div>
-</div>
 
-<!-- SCROLL TOP -->
-<button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+  <!-- SCROLL TOP -->
+  <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
 
-<script>
-// HERO SLIDER
-let currentSlide = 0;
-const slides = document.querySelectorAll('.slide');
-const indicators = document.querySelectorAll('.indicator');
-function goToSlide(n) {
-  slides[currentSlide].classList.remove('active');
-  indicators[currentSlide].classList.remove('active');
-  currentSlide = n;
-  slides[currentSlide].classList.add('active');
-  indicators[currentSlide].classList.add('active');
-}
-function nextSlide() {
-  goToSlide((currentSlide + 1) % slides.length);
-}
-let autoSlide = setInterval(nextSlide, 5000);
-slides.forEach((s, i) => s.addEventListener('click', () => { clearInterval(autoSlide); goToSlide(i); }));
 
-// POPUP
-function closePopup() {
-  document.getElementById('admissionPopup').classList.remove('show');
-}
-setTimeout(() => {
-  document.getElementById('admissionPopup').classList.add('show');
-}, 3000);
-
-// SEARCH
-function toggleSearch() {
-  const overlay = document.getElementById('searchOverlay');
-  overlay.classList.toggle('show');
-  if (overlay.classList.contains('show')) {
-    setTimeout(() => document.getElementById('searchInput').focus(), 100);
-  }
-}
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    document.getElementById('searchOverlay').classList.remove('show');
-    document.getElementById('admissionPopup').classList.remove('show');
-  }
-});
-
-// SCROLL TOP
-window.addEventListener('scroll', () => {
-  const btn = document.getElementById('scrollTopBtn');
-  if (window.scrollY > 400) btn.classList.add('show');
-  else btn.classList.remove('show');
-});
-function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// COUNTER ANIMATION
-function animateCounters() {
-  document.querySelectorAll('.stat-num').forEach(el => {
-    const text = el.textContent;
-    const num = parseFloat(text.replace(/[^0-9.]/g, ''));
-    if (isNaN(num)) return;
-    const prefix = text.match(/^[^0-9]*/)[0];
-    const suffix = text.replace(/^[^0-9]*[0-9.,]+/, '');
-    let start = 0, dur = 1800;
-    const step = timestamp => {
-      if (!start) start = timestamp;
-      const progress = Math.min((timestamp - start) / dur, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = prefix + (num < 10 ? (eased * num).toFixed(1) : Math.floor(eased * num).toLocaleString()) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
-}
-const statsObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.disconnect(); } });
-}, { threshold: 0.3 });
-statsObs.observe(document.querySelector('.stats-section'));
-
-// FADE IN ON SCROLL
-const fadeEls = document.querySelectorAll('.prog-card,.testi-card,.research-card,.news-card,.event-card,.p-stat');
-const fadeObs = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }, i * 60);
-      fadeObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-fadeEls.forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-  fadeObs.observe(el);
-});
-</script>
 </body>
 </html>
